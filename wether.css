@@ -1,0 +1,140 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: #f7d29b;
+    font-family: Arial, sans-serif;
+}
+
+.page {
+    margin-top: 80px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-bar {
+    width: 400px;
+    height: 50px;
+
+    background-color: #f18a3b;
+    border-radius: 25px;
+    overflow: hidden;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.search-bar input {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    padding: 0 20px;
+    font-size: 18px;
+    color: black;
+}
+
+.search-bar input::placeholder {
+    color: #333;
+}
+
+.search-btn {
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+    background-color: #f18a3b;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.search-btn button {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    font-size: 18px;
+}
+
+.weather-info {
+    margin-top: 50px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.weather-icon {
+    font-size: 70px;
+    margin-bottom: 15px;
+}
+
+.temperature {
+    font-size: 70px;
+    font-weight: bold;
+    color: #f18a3b;
+}
+
+.city-name {
+    font-size: 45px;
+    font-weight: 500;
+}
+
+.description {
+    margin-top: 8px;
+    font-size: 24px;
+    color: #555;
+}
+
+.weather-details {
+    margin-top: 40px;
+
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+}
+
+.humidity,
+.wind-speed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.percentage,
+.speed {
+    font-size: 28px;
+    font-weight: bold;
+    color: #f18a3b;
+}
+
+.humid,
+.wind {
+    margin-top: 5px;
+    font-size: 18px;
+    color: #444;
+}

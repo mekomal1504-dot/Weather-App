@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="wether.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="search-container">
+
+            <div class="search-bar">
+                <input type="text" id="cityInput" placeholder="Search city">
+            </div>
+
+            <div class="search-btn">
+                <button onclick="getWeather()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <div class="weather-info">
+
+            <div id="weatherIcon" class="weather-icon">
+                <i class="fa-solid fa-cloud-rain"></i>
+            </div>
+
+            <div id="temp" class="temperature">41°C</div>
+
+            <div id="cityName" class="city-name">Noida</div>
+
+            <div id="condition" class="description">Sunny</div>
+
+        </div>
+
+        <div class="weather-details">
+
+            <div id="humidityValue" class="humidity">
+                <div class="percentage">
+                    <i class="fa-solid fa-droplet"></i>
+                    66%
+                </div>
+                <div class="humid">Humidity</div>
+            </div>
+
+            <div id="windSpeed" class="wind-speed">
+                <div class="speed">
+                    <i class="fa-solid fa-wind"></i>
+                    10 km/h
+                </div>
+                <div class="wind">Wind Speed</div>
+            </div>
+
+        </div>
+        <script>
+            async function getWeather() {
+
+                const city =
+                    document.getElementById("cityInput").value.trim();
+
+                if (city === "") {
+                    alert("Please enter a city name");
+                    return;
+                }
+
+                const apiKey =
+                    "1d44ad34a89a45d895c132017261006";
+
+                const url =
+                    `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}&aqi=yes`;
+
+                try {
+
+                    const response = await fetch(url);
+                    const data = await response.json();
+
+                    console.log(data);
+
+
+                    if (data.error) {
+                        alert(data.error.message);
+                        return;
+                    }
+
+                    document.getElementById("cityName").innerText =
+                        data.location.name;
+
+                    document.getElementById("temp").innerText =
+                        data.current.temp_c + "°C";
+
+                    document.getElementById("condition").innerText =
+                        data.current.condition.text;
+
+                    document.getElementById("humidityValue").innerHTML =
+                        `<i class="fa-solid fa-droplet"></i>
+                     ${data.current.humidity}%`;
+
+                    document.getElementById("windSpeed").innerHTML =
+                        `<i class="fa-solid fa-wind"></i>
+        ${data.current.wind_kph} km/h`;
+
+                } catch (error) {
+                    console.log(error);
+
+
+                }
+            }
+        </script>
+</body>
+
+</html>
